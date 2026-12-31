@@ -240,7 +240,7 @@
       padding: 10px 16px;
       background: #15111f;
       gap: 12px;
-      touch-action: manipulation;
+      touch-action: none;
     }
     .dpad-lr {
       display: flex;
@@ -260,6 +260,7 @@
       display: flex;
       align-items: center;
       justify-content: center;
+      touch-action: none;
     }
     .pad-btn:active, .pad-btn.pressed {
       transform: translateY(2px);
@@ -282,6 +283,7 @@
       align-items: center;
       justify-content: center;
       gap: 6px;
+      touch-action: none;
     }
     .jump-btn:active, .jump-btn.pressed { transform: translateY(2px); border-bottom-width: 2px; }
   </style>
@@ -413,6 +415,15 @@
 
     const keys = { left: false, right: false, jump: false };
 
+    function releaseAllControls() {
+      keys.left = false;
+      keys.right = false;
+      keys.jump = false;
+      document.querySelectorAll('.pad-btn, .jump-btn').forEach(btn => {
+        btn.classList.remove('pressed');
+      });
+    }
+
     const player = { x: 110, jumpOffset: 0, vy: 0, w: 26, h: 44, vx: 0, speed: 3.5, onGround: true, facing: 1 };
     const iara = { x: 2420 };
 
@@ -469,18 +480,44 @@
 
     function bindTouch(id, key) {
       const el = document.getElementById(id);
-      const down = (e) => { e.preventDefault(); keys[key] = true; el.classList.add('pressed'); };
-      const up = (e) => { e.preventDefault(); keys[key] = false; el.classList.remove('pressed'); };
+
+      const down = (e) => {
+        e.preventDefault();
+        keys[key] = true;
+        el.classList.add('pressed');
+        if (el.setPointerCapture && e.pointerId !== undefined) {
+          try { el.setPointerCapture(e.pointerId); } catch (_) {}
+        }
+      };
+
+      const up = (e) => {
+        e.preventDefault();
+        keys[key] = false;
+        el.classList.remove('pressed');
+        if (el.releasePointerCapture && e.pointerId !== undefined) {
+          try {
+            if (el.hasPointerCapture(e.pointerId)) el.releasePointerCapture(e.pointerId);
+          } catch (_) {}
+        }
+      };
+
       el.addEventListener('pointerdown', down);
       el.addEventListener('pointerup', up);
-      el.addEventListener('pointerleave', up);
       el.addEventListener('pointercancel', up);
+      el.addEventListener('lostpointercapture', up);
     }
+
     bindTouch('btnLeft', 'left');
     bindTouch('btnRight', 'right');
     bindTouch('btnJump', 'jump');
 
+    window.addEventListener('blur', releaseAllControls);
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden) releaseAllControls();
+    });
+
     startBtn.addEventListener('click', () => {
+      releaseAllControls();
       startOverlay.classList.add('hidden');
       gameState = 'PLAYING';
       setDialog('SIGA O CAMINHO', 'Use ← → para andar e SALTAR para pular.');
@@ -488,6 +525,7 @@
 
     actionBtn.addEventListener('click', () => {
       if (gameState !== 'MET') return;
+      releaseAllControls();
       gameState = 'LOADING';
       actionBtn.style.display = 'none';
       loadingOverlay.classList.remove('hidden');
@@ -663,6 +701,7 @@
         });
 
         if (Math.abs(player.x - iara.x) < 42) {
+          releaseAllControls();
           gameState = 'MET';
           player.vx = 0;
           spawnHearts(iara.x - cameraX - 10, GROUND_Y - 40, 22);
