@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="pt-PT">
+<html lang="pt-BR">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
@@ -38,7 +38,7 @@
       overflow: hidden;
     }
 
-    /* Aviso inicial para virar o telemóvel na horizontal */
+    /* Aviso inicial para virar o celular na horizontal */
     .landscape-gate {
       position: fixed;
       inset: 0;
@@ -55,7 +55,6 @@
     .landscape-gate.dismissed {
       display: none;
     }
-    /* Reforça o aviso sempre que o telemóvel estiver na vertical */
     @media (orientation: portrait) {
       .landscape-gate.portrait-lock {
         display: flex !important;
@@ -233,75 +232,67 @@
     .btn-pixel:active { transform: translateY(2px); border-bottom-width: 2px; }
     .btn-pixel.primary { border-color: var(--accent-pink); background: #3a2b4d; }
 
-    /* Controles touch horizontais para telemóvel */
+    /* Controles touch horizontais apenas com ← → e SALTAR */
     .mobile-pad {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding: 8px 14px;
+      padding: 10px 16px;
       background: #15111f;
       gap: 12px;
       touch-action: manipulation;
     }
-    .dpad-cluster {
-      display: grid;
-      grid-template-columns: 54px 54px 54px;
-      grid-template-rows: 36px 36px;
-      gap: 5px;
-      align-items: center;
-      justify-items: center;
+    .dpad-lr {
+      display: flex;
+      gap: 10px;
     }
     .pad-btn {
-      width: 100%;
-      height: 100%;
+      width: 68px;
+      height: 54px;
       font-family: 'Press Start 2P', monospace;
-      font-size: 12px;
+      font-size: 15px;
       color: var(--text-main);
       background: #261f38;
       border: 2px solid var(--border-soft);
-      border-bottom: 3px solid #0d0a13;
-      border-radius: 7px;
+      border-bottom: 4px solid #0d0a13;
+      border-radius: 10px;
       cursor: pointer;
       display: flex;
       align-items: center;
       justify-content: center;
     }
-    .pad-btn.empty { visibility: hidden; pointer-events: none; }
     .pad-btn:active, .pad-btn.pressed {
       transform: translateY(2px);
-      border-bottom-width: 1px;
+      border-bottom-width: 2px;
       border-color: var(--accent-pink);
       background: #3a2c54;
     }
     .jump-btn {
-      width: 112px;
-      height: 76px;
+      width: 118px;
+      height: 54px;
       font-family: 'Press Start 2P', monospace;
       font-size: 9.5px;
-      line-height: 1.45;
       color: #fff;
       background: linear-gradient(180deg, #ff6c7c 0%, #d94358 100%);
       border: 2px solid #ff9cb0;
       border-bottom: 4px solid #7d1d2b;
-      border-radius: 12px;
+      border-radius: 10px;
       cursor: pointer;
       display: flex;
-      flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 2px;
+      gap: 6px;
     }
     .jump-btn:active, .jump-btn.pressed { transform: translateY(2px); border-bottom-width: 2px; }
   </style>
 </head>
 <body>
 
-  <!-- Aviso inicial para virar o telemóvel na horizontal -->
   <div class="landscape-gate portrait-lock" id="landscapeGate">
-    <div class="tag">MODO TELEMÓVEL · HORIZONTAL</div>
+    <div class="tag">MODO CELULAR · HORIZONTAL</div>
     <div class="phone-icon"></div>
-    <h2>Vira o telemóvel na horizontal para jogar</h2>
-    <p>Esta aventura foi feita para o ecrã deitado, com setinhas grandes para andar, subir e saltar.</p>
+    <h2>Vire o celular na horizontal para jogar</h2>
+    <p>Essa aventura foi feita para a tela deitada, com botões grandes para andar e pular.</p>
     <button class="btn-pixel primary" id="rotateOkBtn">ENTENDI, CONTINUAR</button>
   </div>
 
@@ -333,13 +324,13 @@
         <div class="overlay" id="startOverlay">
           <div class="level-tag">LEVEL 01 · O COMEÇO</div>
           <h1>CAMILA → IARA</h1>
-          <p>Usa as setinhas para ir até à Iara, apanhar memórias e saltar os obstáculos.</p>
+          <p>Use as setas para ir até a Iara, coletar memórias e pular os obstáculos.</p>
           <button class="btn-pixel primary" id="startBtn">INICIAR PARTIDA</button>
         </div>
 
         <div class="overlay hidden" id="loadingOverlay">
-          <div class="level-tag">A PREPARAR A PRÓXIMA AVENTURA</div>
-          <h1>A carregar nível final...</h1>
+          <div class="level-tag">PREPARANDO A PRÓXIMA AVENTURA</div>
+          <h1>Carregando nível final...</h1>
           <div class="loading-bar-wrap"><div class="loading-bar-fill" id="loadingFill"></div></div>
         </div>
 
@@ -353,26 +344,22 @@
           <div class="level-tag">NOVO NÍVEL DESBLOQUEADO</div>
           <div class="infinity-symbol">∞</div>
           <h1>Continuar juntas</h1>
-          <p>Não sei quantos níveis nos esperam, mas espero continuar a jogar todos contigo.</p>
+          <p>Não sei quantos níveis nos esperam, mas espero continuar jogando todos com você.</p>
           <button class="btn-pixel primary" id="finalBtn">♥ CONTINUAR ♥</button>
         </div>
       </div>
 
       <div class="dialog-area">
         <div>
-          <div class="dialog-tag" id="dialogTag">SEGUE O CAMINHO</div>
-          <div class="dialog-msg" id="dialogMsg">Usa ← → para andar, ↑ ↓ na trilha e SALTAR para pular.</div>
+          <div class="dialog-tag" id="dialogTag">SIGA O CAMINHO</div>
+          <div class="dialog-msg" id="dialogMsg">Use ← → para andar e SALTAR para pular.</div>
         </div>
         <button class="btn-pixel primary" id="actionBtn" style="display: none;">CONTINUAR →</button>
       </div>
 
       <div class="mobile-pad">
-        <div class="dpad-cluster">
-          <div class="pad-btn empty"></div>
-          <button class="pad-btn" id="btnUp" aria-label="Subir">↑</button>
-          <div class="pad-btn empty"></div>
+        <div class="dpad-lr">
           <button class="pad-btn" id="btnLeft" aria-label="Esquerda">←</button>
-          <button class="pad-btn" id="btnDown" aria-label="Descer">↓</button>
           <button class="pad-btn" id="btnRight" aria-label="Direita">→</button>
         </div>
 
@@ -416,32 +403,31 @@
     const hudLevel = document.getElementById('hudLevel');
 
     const WORLD_WIDTH = 2650;
-    const LANE_MIN = 258;
-    const LANE_MAX = 304;
+    const GROUND_Y = 282;
     const GRAVITY = 0.65;
-    const JUMP_FORCE = -11.6;
+    const JUMP_FORCE = -11.8;
 
     let gameState = 'START';
     let cameraX = 0;
     let time = 0;
 
-    const keys = { left: false, right: false, up: false, down: false, jump: false };
+    const keys = { left: false, right: false, jump: false };
 
-    const player = { x: 110, laneY: 282, jumpOffset: 0, vy: 0, w: 26, h: 44, vx: 0, speed: 3.5, onGround: true, facing: 1 };
-    const iara = { x: 2420, laneY: 282 };
+    const player = { x: 110, jumpOffset: 0, vy: 0, w: 26, h: 44, vx: 0, speed: 3.5, onGround: true, facing: 1 };
+    const iara = { x: 2420 };
 
     const memories = [
-      { x: 520, laneY: 274, collected: false, color: '#ff8fb1', tag: 'MEMÓRIA · O teu abraço', msg: 'Efeito obtido: +100 de tranquilidade.' },
-      { x: 980, laneY: 294, collected: false, color: '#f6d57a', tag: 'MEMÓRIA · As tuas piadas', msg: 'Habilidade desbloqueada: tornar qualquer dia leve.' },
-      { x: 1450, laneY: 278, collected: false, color: '#b5a1ff', tag: 'DESAFIO SUPERADO', msg: 'Obstáculo vencido! Tentar contigo vale sempre a pena.' },
-      { x: 1850, laneY: 298, collected: false, color: '#ff5c77', tag: 'MEMÓRIA · O teu jeito', msg: 'Item raro. Probabilidade de encontrar igual: 0,001%.' },
-      { x: 2180, laneY: 282, collected: false, color: '#9be7d8', tag: 'MEMÓRIA · Os nossos momentos', msg: 'Guardado nas lembranças favoritas.' }
+      { x: 520, offsetY: 50, collected: false, color: '#ff8fb1', tag: 'MEMÓRIA · Seu abraço', msg: 'Efeito obtido: +100 de tranquilidade.' },
+      { x: 980, offsetY: 85, collected: false, color: '#f6d57a', tag: 'MEMÓRIA · Suas piadas', msg: 'Habilidade desbloqueada: deixar qualquer dia leve.' },
+      { x: 1450, offsetY: 58, collected: false, color: '#b5a1ff', tag: 'DESAFIO SUPERADO', msg: 'Obstáculo vencido! Tentar com você vale sempre a pena.' },
+      { x: 1850, offsetY: 90, collected: false, color: '#ff5c77', tag: 'MEMÓRIA · Seu jeito', msg: 'Item raro. Probabilidade de encontrar igual: 0,001%.' },
+      { x: 2180, offsetY: 54, collected: false, color: '#9be7d8', tag: 'MEMÓRIA · Nossos momentos', msg: 'Salvo nas lembranças favoritas.' }
     ];
     memTotalEl.textContent = memories.length;
 
     const obstacles = [
-      { x: 1320, laneY: 282, w: 30, h: 24 },
-      { x: 1730, laneY: 284, w: 34, h: 26 }
+      { x: 1320, w: 30, h: 24 },
+      { x: 1730, w: 34, h: 26 }
     ];
     const signs = [
       { x: 340, text: 'CAMILA →' },
@@ -473,16 +459,12 @@
     window.addEventListener('keydown', (e) => {
       if (e.code === 'ArrowLeft' || e.code === 'KeyA') keys.left = true;
       if (e.code === 'ArrowRight' || e.code === 'KeyD') keys.right = true;
-      if (e.code === 'ArrowUp' || e.code === 'KeyW') { e.preventDefault(); keys.up = true; }
-      if (e.code === 'ArrowDown' || e.code === 'KeyS') { e.preventDefault(); keys.down = true; }
-      if (e.code === 'Space') { e.preventDefault(); keys.jump = true; }
+      if (e.code === 'Space' || e.code === 'ArrowUp' || e.code === 'KeyW') { e.preventDefault(); keys.jump = true; }
     });
     window.addEventListener('keyup', (e) => {
       if (e.code === 'ArrowLeft' || e.code === 'KeyA') keys.left = false;
       if (e.code === 'ArrowRight' || e.code === 'KeyD') keys.right = false;
-      if (e.code === 'ArrowUp' || e.code === 'KeyW') keys.up = false;
-      if (e.code === 'ArrowDown' || e.code === 'KeyS') keys.down = false;
-      if (e.code === 'Space') keys.jump = false;
+      if (e.code === 'Space' || e.code === 'ArrowUp' || e.code === 'KeyW') keys.jump = false;
     });
 
     function bindTouch(id, key) {
@@ -496,14 +478,12 @@
     }
     bindTouch('btnLeft', 'left');
     bindTouch('btnRight', 'right');
-    bindTouch('btnUp', 'up');
-    bindTouch('btnDown', 'down');
     bindTouch('btnJump', 'jump');
 
     startBtn.addEventListener('click', () => {
       startOverlay.classList.add('hidden');
       gameState = 'PLAYING';
-      setDialog('SEGUE O CAMINHO', 'Usa ← → para andar, ↑ ↓ na trilha e SALTAR para pular.');
+      setDialog('SIGA O CAMINHO', 'Use ← → para andar e SALTAR para pular.');
     });
 
     actionBtn.addEventListener('click', () => {
@@ -539,59 +519,65 @@
       infinityOverlay.classList.add('hidden');
       gameState = 'ENDED';
       hudLevel.textContent = 'LV. ∞ · JUNTAS';
-      setDialog('CONTINUAR JUNTAS', 'A minha aventura favorita será sempre contigo. Com amor, Camila ♥', false);
-      spawnHearts(iara.x - cameraX, iara.y - 40, 28);
+      setDialog('CONTINUAR JUNTAS', 'A minha aventura favorita será sempre com você. Com amor, Camila ♥', false);
+      spawnHearts(iara.x - cameraX, GROUND_Y - 45, 28);
     });
 
-    function drawCharacter(x, laneY, jumpOffset, cfg, isMoving, facing, isIara = false) {
-      const y = laneY - 44 + jumpOffset;
+    function drawCharacter(x, jumpOffset, cfg, isMoving, facing) {
+      const y = GROUND_Y - 44 + jumpOffset;
       ctx.save();
       ctx.translate(Math.round(x), Math.round(y));
       if (facing === -1) { ctx.translate(26, 0); ctx.scale(-1, 1); }
 
       const bob = isMoving && jumpOffset === 0 ? Math.sin(time * 0.25) * 2 : 0;
+
+      // Sombra no chão
       ctx.fillStyle = 'rgba(0, 0, 0, 0.28)';
       ctx.fillRect(3, 42 - jumpOffset, 20, 4);
 
+      // Pernas
       const legOffset = isMoving ? Math.sin(time * 0.25) * 4 : 0;
       ctx.fillStyle = '#283149';
       ctx.fillRect(6, 30, 5, 13 + legOffset * 0.3);
       ctx.fillRect(15, 30, 5, 13 - legOffset * 0.3);
 
+      // Sapatos
       ctx.fillStyle = '#1b1424';
       ctx.fillRect(5, 41, 7, 3);
       ctx.fillRect(14, 41, 7, 3);
 
+      // Blusa feminina
       ctx.fillStyle = cfg.primaryColor;
       ctx.fillRect(5, 17 + bob, 16, 14);
-      if (isIara && cfg.sweaterAccent) {
+      if (cfg.sweaterAccent) {
         ctx.fillStyle = cfg.sweaterAccent;
         ctx.fillRect(7, 22 + bob, 12, 3);
         ctx.fillRect(9, 27 + bob, 8, 2);
       }
 
+      // Braços
       ctx.fillStyle = cfg.skinColor;
       ctx.fillRect(2, 19 + bob, 3, 9);
       ctx.fillRect(21, 19 + bob, 3, 9);
 
+      // Cabeça
       ctx.fillStyle = cfg.skinColor;
       ctx.fillRect(5, 3 + bob, 16, 14);
 
+      // Cabelo comprido feminino (para Camila e Iara)
       ctx.fillStyle = cfg.hairColor;
       ctx.fillRect(4, 1 + bob, 18, 6);
-      if (isIara) {
-        ctx.fillRect(2, 4 + bob, 4, 21);
-        ctx.fillRect(20, 4 + bob, 4, 16);
-      } else {
-        ctx.fillRect(3, 4 + bob, 3, 10);
-      }
+      ctx.fillRect(2, 4 + bob, 4, 21);
+      ctx.fillRect(20, 4 + bob, 4, 16);
 
+      // Olhos e bochechas
       ctx.fillStyle = '#1e1629';
       ctx.fillRect(10, 9 + bob, 2, 3);
       ctx.fillRect(16, 9 + bob, 2, 3);
       ctx.fillStyle = '#ff8fb1';
       ctx.fillRect(8, 12 + bob, 3, 2);
       ctx.fillRect(17, 12 + bob, 3, 2);
+
       ctx.restore();
     }
 
@@ -647,9 +633,6 @@
         player.vx = 0;
         if (keys.left) { player.vx = -player.speed; player.facing = -1; }
         if (keys.right) { player.vx = player.speed; player.facing = 1; }
-        if (keys.up) player.laneY = Math.max(LANE_MIN, player.laneY - 1.6);
-        if (keys.down) player.laneY = Math.min(LANE_MAX, player.laneY + 1.6);
-
         if (keys.jump && player.onGround) { player.vy = JUMP_FORCE; player.onGround = false; }
 
         player.x += player.vx;
@@ -662,8 +645,7 @@
 
         obstacles.forEach(ob => {
           const hitX = player.x + player.w > ob.x && player.x < ob.x + ob.w;
-          const hitLane = Math.abs(player.laneY - ob.laneY) < 16;
-          if (hitX && hitLane && player.jumpOffset > -20) {
+          if (hitX && player.jumpOffset > -ob.h + 4) {
             if (player.vx > 0) player.x = ob.x - player.w;
             else if (player.vx < 0) player.x = ob.x + ob.w;
           }
@@ -671,19 +653,20 @@
 
         memories.forEach(m => {
           if (m.collected) return;
-          if (Math.hypot((player.x + player.w / 2) - m.x, (player.laneY - 22 + player.jumpOffset) - (m.laneY - 38)) < 42) {
+          const my = GROUND_Y - m.offsetY;
+          if (Math.hypot((player.x + player.w / 2) - m.x, (GROUND_Y - 22 + player.jumpOffset) - my) < 42) {
             m.collected = true;
             memCountEl.textContent = memories.filter(x => x.collected).length;
             setDialog(m.tag, m.msg, false);
-            spawnHearts(m.x - cameraX, m.laneY - 38, 10);
+            spawnHearts(m.x - cameraX, my, 10);
           }
         });
 
-        if (Math.abs(player.x - iara.x) < 42 && Math.abs(player.laneY - iara.laneY) < 28) {
+        if (Math.abs(player.x - iara.x) < 42) {
           gameState = 'MET';
           player.vx = 0;
-          spawnHearts(iara.x - cameraX - 10, iara.laneY - 40, 22);
-          setDialog('PLAYER 2 ENCONTRADA · Iara', 'Passei todo este tempo à tua procura. E estavas bem aqui.', true);
+          spawnHearts(iara.x - cameraX - 10, GROUND_Y - 40, 22);
+          setDialog('PLAYER 2 ENCONTRADA · Iara', 'Passei todo esse tempo te procurando. E você estava bem aqui.', true);
         }
 
         const targetCam = player.x - canvas.width * 0.35;
@@ -691,7 +674,7 @@
         cameraX = Math.max(0, Math.min(WORLD_WIDTH - canvas.width, cameraX));
       }
 
-      if (gameState === 'ENDED' && time % 14 === 0) spawnHearts((player.x + iara.x) / 2 - cameraX, iara.laneY - 58, 2);
+      if (gameState === 'ENDED' && time % 14 === 0) spawnHearts((player.x + iara.x) / 2 - cameraX, GROUND_Y - 58, 2);
       particles = particles.filter(p => p.life > 0);
       particles.forEach(p => { p.x += p.vx; p.y += p.vy; p.life--; });
     }
@@ -710,44 +693,33 @@
         ctx.fillText(s.text, sx + 32, 227);
       });
 
-      const renderables = [
-        { y: 282, draw: () => drawCat(435, 268) },
-        ...obstacles.map(ob => ({
-          y: ob.laneY,
-          draw: () => {
-            ctx.fillStyle = '#5a4d66';
-            ctx.fillRect(ob.x - cameraX, ob.laneY - ob.h, ob.w, ob.h);
-            ctx.fillStyle = '#786787';
-            ctx.fillRect(ob.x - cameraX + 2, ob.laneY - ob.h + 2, ob.w - 4, 8);
-          }
-        })),
-        ...memories.filter(m => !m.collected).map(m => ({
-          y: m.laneY,
-          draw: () => drawHeartPixel(m.x - cameraX, m.laneY - 38 + Math.sin(time * 0.08 + m.x) * 6, 16, m.color)
-        })),
-        {
-          y: iara.laneY,
-          draw: () => {
-            drawCharacter(iara.x - cameraX, iara.laneY, 0, window.CONFIG.player2, false, -1, true);
-            ctx.fillStyle = '#fff';
-            ctx.font = '14px VT323';
-            ctx.textAlign = 'center';
-            ctx.fillText('Iara', iara.x - cameraX + 13, iara.laneY - 54);
-          }
-        },
-        {
-          y: player.laneY,
-          draw: () => {
-            const moving = Math.abs(player.vx) > 0.1 || keys.up || keys.down;
-            drawCharacter(player.x - cameraX, player.laneY, player.jumpOffset, window.CONFIG.player1, moving, player.facing, false);
-          }
-        }
-      ];
+      drawCat(435, 268);
 
-      renderables.sort((a, b) => a.y - b.y).forEach(r => r.draw());
+      obstacles.forEach(ob => {
+        ctx.fillStyle = '#5a4d66';
+        ctx.fillRect(ob.x - cameraX, GROUND_Y - ob.h, ob.w, ob.h);
+        ctx.fillStyle = '#786787';
+        ctx.fillRect(ob.x - cameraX + 2, GROUND_Y - ob.h + 2, ob.w - 4, 8);
+      });
+
+      memories.forEach(m => {
+        if (m.collected) return;
+        const my = GROUND_Y - m.offsetY + Math.sin(time * 0.08 + m.x) * 6;
+        drawHeartPixel(m.x - cameraX, my, 16, m.color);
+      });
+
+      // Iara (Player 2)
+      drawCharacter(iara.x - cameraX, 0, window.CONFIG.player2, false, -1);
+      ctx.fillStyle = '#fff';
+      ctx.font = '14px VT323';
+      ctx.textAlign = 'center';
+      ctx.fillText('Iara', iara.x - cameraX + 13, GROUND_Y - 54);
+
+      // Camila (Player 1)
+      drawCharacter(player.x - cameraX, player.jumpOffset, window.CONFIG.player1, Math.abs(player.vx) > 0.1, player.facing);
 
       if (gameState !== 'START' && gameState !== 'PLAYING') {
-        drawHeartPixel((player.x + iara.x) / 2 - cameraX + 13, iara.laneY - 70 + Math.sin(time * 0.1) * 4, 18, '#ff5c77');
+        drawHeartPixel((player.x + iara.x) / 2 - cameraX + 13, GROUND_Y - 70 + Math.sin(time * 0.1) * 4, 18, '#ff5c77');
       }
 
       particles.forEach(p => {
